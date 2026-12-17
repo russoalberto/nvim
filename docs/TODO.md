@@ -10,9 +10,6 @@ Aggiornato: 2026-12-17
   (era arrivato a 471 MB per il rumore di `tofu-ls`). Dopo il fix `root_dir`
   dovrebbe restare più piccolo. Controllare periodicamente; valutare di alzare
   il livello di log a `error` o di troncare il file (`:log` apre i log).
-- **`vim.ui.select`**: dopo la rimozione del caricamento eager di `fzf-lua`,
-  `vim.ui.select` usa il fallback nativo. Se compaiono inconsistenze nell'UI,
-  aggiungere un wrapper lazy che carichi `fzf-lua` solo quando serve.
 - **`scripts/check.sh`**: smoke test opzionale con
   `nvim --headless "+Lazy! load all" +qa` e una soglia di startup.
 - **`sqls`**: il LSP è installato e si aggancia ai file `.sql`, ma serve un

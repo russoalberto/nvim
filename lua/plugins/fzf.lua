@@ -30,6 +30,13 @@ return {
     { '<leader>sm', '<cmd>FzfLua marks<cr>', desc = '[S]earch [M]arks' },
     { '<leader>sq', '<cmd>FzfLua quickfix<cr>', desc = '[S]earch [Q]uickfix' },
   },
+  init = function()
+    -- Nvim 0.13 built-in pickers (:tselect, z=, :browse oldfiles) use vim.ui.select.
+    vim.ui.select = function(...)
+      require('fzf-lua').register_ui_select()
+      return vim.ui.select(...)
+    end
+  end,
   opts = {
     files = {
       hidden = false,
