@@ -21,7 +21,4 @@ vim.keymap.set({ 'n' }, '<leader>w', '<cmd>w<cr><esc>', { desc = 'Save file' })
 vim.keymap.set('n', '-', '<Cmd>Oil<CR>', { silent = true })
 
 -- Hardmode: disable arrow keys
-vim.keymap.set({ 'v', 'n', 's' }, '<Left>', '<Nop>', { silent = true })
-vim.keymap.set({ 'v', 'n', 's' }, '<Right>', '<Nop>', { silent = true })
-vim.keymap.set({ 'v', 'n', 's' }, '<Up>', '<Nop>', { silent = true })
-vim.keymap.set({ 'v', 'n', 's' }, '<Down>', '<Nop>', { silent = true })
+vim.keymap.set({ 'v', 'n', 's' }, { '<Left>', '<Right>', '<Up>', '<Down>' }, '<Nop>', { silent = true })

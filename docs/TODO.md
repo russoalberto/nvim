@@ -1,13 +1,15 @@
 # TODO / note configurazione Neovim
 
-Aggiornato: 2026-11-01
+Aggiornato: 2026-12-17
 
 ## Rinviato
 
-- **Monitoraggio `lsp.log`**: `~/.local/state/nvim/lsp.log` può crescere molto
+- **Monitoraggio `lsp.log`**: in Nvim 0.13 il log è in
+  `~/.local/state/nvim/logs/lsp.log` (`stdpath('log')` è stato spostato); il
+  vecchio `~/.local/state/nvim/lsp.log` è stato rimosso. Può crescere molto
   (era arrivato a 471 MB per il rumore di `tofu-ls`). Dopo il fix `root_dir`
   dovrebbe restare più piccolo. Controllare periodicamente; valutare di alzare
-  il livello di log a `error` o di troncare il file.
+  il livello di log a `error` o di troncare il file (`:log` apre i log).
 - **`vim.ui.select`**: dopo la rimozione del caricamento eager di `fzf-lua`,
   `vim.ui.select` usa il fallback nativo. Se compaiono inconsistenze nell'UI,
   aggiungere un wrapper lazy che carichi `fzf-lua` solo quando serve.
